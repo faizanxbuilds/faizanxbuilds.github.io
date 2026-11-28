@@ -1,12 +1,10 @@
-﻿const root = document.documentElement;
+const root = document.documentElement;
 const themeButton = document.querySelector('#themeToggle');
-let redraw = () => {};
 function setTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' theme');
-  redraw();
 }
-try { setTheme(localStorage.getItem('fp-theme') === 'light' ? 'light' : 'dark'); } catch { setTheme('dark'); }
+try { setTheme(localStorage.getItem('fp-theme') === 'dark' ? 'dark' : 'light'); } catch { setTheme('light'); }
 themeButton.onclick = () => {
   setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   try { localStorage.setItem('fp-theme', root.dataset.theme); } catch {}
@@ -20,96 +18,71 @@ setInterval(tick, 30000);
 for (const link of document.querySelectorAll('nav a')) {
   if (link.pathname === (location.pathname.endsWith('/') ? location.pathname+'index.html' : location.pathname) && !link.hash) link.setAttribute('aria-current','page');
 }
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) if (entry.isIntersecting) {
-    entry.target.classList.add('arrived','in');
-    observer.unobserve(entry.target);
+const orderControl = document.querySelector('#trace-order');
+if (orderControl) {
+  const chart = orderControl.closest('.chart');
+  const samples = chart.querySelectorAll('.samples i');
+  const output = document.querySelector('#trace-value');
+  function showOrder(value) {
+    const index = value - 1;
+    const order = String(value).padStart(3, '0');
+    const duration = samples[index].dataset.ms;
+    chart.style.setProperty('--sample', index);
+    orderControl.value = value;
+    orderControl.setAttribute('aria-valuetext', 'Order ' + order + ', ' + duration + ' milliseconds');
+    output.textContent = order + ' / ' + duration + ' ms';
   }
-});
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-const canvas = document.querySelector('canvas');
-if (canvas) mountSignalField(canvas);
-function mountSignalField(canvas) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const button = document.querySelector('#motion');
+  const replay = document.querySelector('#replay-trace');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = preference.matches, visible = true, frame = 0, last = 0, phase = .72, tilt = 0, target = 0;
-  let w, h, radius;
-  function paint() {
-    ctx.clearRect(0,0,w,h);
-    const light = root.dataset.theme === 'light';
-    const ink = light ? '118,55,20' : '255,153,94';
-    const cx=w*.5, cy=h*.49;
-    ctx.strokeStyle=light?'#c9c7b9':'#34382f';
-    ctx.lineWidth=.65;
-    ctx.setLineDash([1,6]);
-    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,7);ctx.lineTo(cx,h-6);ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(-.32+tilt);
-    // Contour rings describe a rotating, rippled signal surface.
-    for(let row=0;row<=76;row++){
-      const lat=-1.53+row/76*3.06;
-      const band=Math.cos(lat);
-      ctx.beginPath();
-      for(let j=0;j<=110;j++){
-        const lon=j/110*Math.PI*2;
-        const swell=1+.075*Math.sin(lon*3+lat*5+phase)*band+.055*Math.cos(lon*2-lat*7-phase*.65)*band;
-        const x=radius*swell*band*Math.cos(lon);
-        const y=radius*swell*(Math.sin(lat)*.89+band*Math.sin(lon)*.45);
-        if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-      }
-      ctx.strokeStyle='rgba('+ink+','+(.28+.52*(row/76))+')';ctx.lineWidth=.95;ctx.stroke();
+  let playback = 0;
+  function stopReplay() {
+    cancelAnimationFrame(playback);
+    playback = 0;
+    replay.textContent = 'Replay 100 orders';
+  }
+  function playTrace() {
+    const start = performance.now();
+    function step(now) {
+      const order = Math.min(100, 1 + Math.floor((now-start)/45));
+      showOrder(order);
+      if (order < 100) playback = requestAnimationFrame(step);
+      else stopReplay();
     }
-    ctx.rotate(-.18);
-    ctx.beginPath();ctx.ellipse(0,0,radius*1.38,radius*.27,0,0,Math.PI*2);
-    ctx.strokeStyle='rgba('+ink+',.55)';ctx.stroke();
-    const a=phase*.65;
-    ctx.beginPath();ctx.arc(radius*1.38*Math.cos(a),radius*.27*Math.sin(a),4,0,Math.PI*2);
-    ctx.fillStyle=light?'#81330c':'#ffd5ac';ctx.fill();ctx.restore();
+    replay.textContent = 'Pause replay';
+    playback = requestAnimationFrame(step);
   }
-  function animate(now) {
-    frame=0;
-    if(now-last>=32){phase+=Math.min(now-last,64)*.00032;tilt+=(target-tilt)*.12;paint();last=now;}
-    schedule();
-  }
-  function schedule(){
-    if(!paused && visible && !document.hidden && !frame) frame=requestAnimationFrame(animate);
-  }
-  function resize(){
-    w=canvas.clientWidth;h=canvas.clientHeight;radius=Math.min(w*.322,h*.423);
-    const ratio=Math.min(devicePixelRatio,2);
-    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    ctx.setTransform(ratio,0,0,ratio,0,0);paint();
-  }
-  function sync(){
-    cancelAnimationFrame(frame);frame=0;button.textContent=paused?'Play motion ▷':'Pause motion Ⅱ';schedule();
-  }
-  button.onclick=()=>{paused=!paused;sync();};
-  preference.onchange=()=>{paused=preference.matches;sync();};
-  canvas.onpointermove=e=>{target=(e.offsetX/w-.5)*.4;};
-  canvas.onpointerleave=()=>{target=0;};
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(canvas);
-  document.addEventListener('visibilitychange',sync);
-  redraw=paint;resize();sync();
+  replay.hidden = false;
+  replay.onclick = () => playback ? stopReplay() : playTrace();
+  orderControl.onfocus = stopReplay;
+  orderControl.onpointerdown = stopReplay;
+  orderControl.oninput = () => { stopReplay(); showOrder(Number(orderControl.value)); };
+  let introduced = false;
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) { stopReplay(); return; }
+    if (!introduced && !preference.matches && !document.hidden) playTrace();
+    introduced = true;
+  }, { threshold:.5 }).observe(chart);
+  preference.onchange = stopReplay;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopReplay(); });
+  orderControl.onpointermove = event => {
+    if (event.pointerType !== 'mouse' || event.buttons) return;
+    stopReplay();
+    const box = orderControl.getBoundingClientRect();
+    showOrder(Math.min(100, Math.max(1, 1 + Math.floor(100 * (event.clientX - box.left) / box.width))));
+  };
 }
 const gallery=document.querySelector('.projects-grid');
 if(gallery){
-  const [prev,next]=document.querySelectorAll('.pager button');
-  function syncPager(){
-    prev.disabled=gallery.scrollLeft<2;
-    next.disabled=gallery.scrollLeft+gallery.clientWidth>=gallery.scrollWidth-2;
-  }
-  function advance(direction){
-    const step=gallery.children[1].offsetLeft-gallery.children[0].offsetLeft;
-    gallery.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-  }
-  prev.onclick=()=>advance(-1);
-  next.onclick=()=>advance(1);
-  gallery.addEventListener('scroll',syncPager,{passive:true});
-  new ResizeObserver(syncPager).observe(gallery);
+  const jump = document.querySelector('#project-jump');
+  jump.hidden = false;
+  jump.addEventListener('change', () => {
+    const card = document.getElementById(jump.value);
+    if (!card) return;
+    card.querySelector('a').focus({preventScroll:true});
+    card.scrollIntoView({block:'nearest', inline:'start', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    jump.value = '';
+  });
+
 }
 
 const atlas = document.querySelector('.atlas');
@@ -117,10 +90,23 @@ if (atlas) {
   const nodes = [...atlas.querySelectorAll('.specimen')];
   const tabs = [...atlas.querySelectorAll('.group-tabs button')];
   const wide = matchMedia('(min-width: 821px)');
+  let intentTimer, pinned = null;
+  const hint = atlas.querySelector('.desktop-hint');
+  const initialHint = hint.textContent;
+  function pin(node) {
+    pinned?.removeAttribute('data-pinned');
+    pinned = node;
+    if (node) node.setAttribute('data-pinned', '');
+    hint.textContent = node
+      ? node.querySelector('h3').textContent + ' is held. Select it again or press Escape to release.'
+      : initialHint;
+  }
   function inspect(node) {
+    clearTimeout(intentTimer);
     for (const item of nodes) item.open = item === node;
   }
   function selectGroup(group) {
+    pin(null);
     for (const node of nodes) node.hidden = node.dataset.group !== group;
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.group === group));
     inspect(wide.matches ? nodes.find(node => !node.hidden) : null);
@@ -129,43 +115,74 @@ if (atlas) {
   for (const node of nodes) {
     const handle = node.querySelector('summary');
     handle.addEventListener('pointerenter', event => {
-      if (wide.matches && event.pointerType === 'mouse') inspect(node);
+      if (wide.matches && event.pointerType === 'mouse' && !pinned && !atlas.querySelector('.blueprint-note :focus')) {
+        clearTimeout(intentTimer);
+        intentTimer = setTimeout(() => inspect(node), 230);
+      }
     });
-    handle.addEventListener('focus', () => { if (wide.matches) inspect(node); });
+    handle.addEventListener('pointerleave', () => clearTimeout(intentTimer));
+    handle.addEventListener('focus', () => clearTimeout(intentTimer));
+    handle.addEventListener('keydown', event => {
+      if (!wide.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const group = nodes.filter(item => !item.hidden);
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const next = (group.indexOf(node) + step + group.length) % group.length;
+      group[next].querySelector('summary').focus();
+      if (!pinned) inspect(group[next]);
+    });
     handle.addEventListener('click', event => {
       event.preventDefault();
+      pin(wide.matches && pinned !== node ? node : null);
       inspect(node.open && !wide.matches ? null : node);
     });
   }
+  document.addEventListener('keydown', event => { if (pinned && event.key === 'Escape') pin(null); });
+  const layout = atlas.querySelector('.atlas-layout');
+  const sizePanel = new ResizeObserver(() => {
+    if (!wide.matches) return;
+    const panel = atlas.querySelector('[open] .blueprint-note');
+    if (panel) layout.style.setProperty('--detail-height', panel.scrollHeight + 2 + 'px');
+  });
+  for (const node of nodes) sizePanel.observe(node.querySelector('.blueprint-note'));
   atlas.classList.add('interactive');
   atlas.querySelector('.group-tabs').hidden = false;
   selectGroup('0');
   wide.addEventListener('change', () => selectGroup(tabs.find(tab => tab.getAttribute('aria-pressed') === 'true').dataset.group));
 }
 
-// A damped spring follows native scrolling and settles when the viewport stops.
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let lastScroll = scrollY, drift = 0, speed = 0, springFrame = 0, lastFrame = 0;
-function settleWater(now) {
-  const step = Math.min(2, (now - lastFrame) / 16.67 || 1);
-  lastFrame = now;
-  speed = (speed - drift * .085 * step) * Math.pow(.76, step);
-  drift = Math.max(-12, Math.min(12, drift + speed * step));
-  if (still.matches || (Math.abs(speed) < .025 && Math.abs(drift) < .08)) {
-    drift = speed = springFrame = 0;
-    root.style.removeProperty('--water-shift');
-    return;
-  }
-  root.style.setProperty('--water-shift', drift.toFixed(2) + 'px');
-  springFrame = requestAnimationFrame(settleWater);
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const tile of document.querySelectorAll('.preview-tile:has(img)')) {
+  tile.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') return;
+    const box = tile.getBoundingClientRect();
+    tile.style.setProperty('--aim-x', ((event.clientX - box.left) / box.width - .5) * 6 + 'px');
+    tile.style.setProperty('--aim-y', ((event.clientY - box.top) / box.height - .5) * 4 + 'px');
+  });
+  tile.addEventListener('pointerleave', () => {
+    tile.style.removeProperty('--aim-x');
+    tile.style.removeProperty('--aim-y');
+  });
 }
-window.addEventListener('scroll', () => {
-  const delta = scrollY - lastScroll;
-  lastScroll = scrollY;
-  if (still.matches || !delta) return;
-  speed = Math.max(-4, Math.min(4, speed + delta * .07));
-  if (!springFrame) {
-    lastFrame = performance.now();
-    springFrame = requestAnimationFrame(settleWater);
+
+const traceOptions = document.querySelector('.trace-options');
+if (traceOptions) {
+  const rows = [...document.querySelectorAll('.span-row')];
+  const fullScale = Number(rows[0].dataset.incident);
+  for (const button of traceOptions.querySelectorAll('button')) {
+    button.onclick = () => {
+      const phase = button.textContent.toLowerCase();
+      for (const option of traceOptions.children) option.setAttribute('aria-pressed', String(option === button));
+      for (const row of rows) {
+        const duration = Number(row.dataset[phase]);
+        row.querySelector('strong').textContent = duration + ' ms';
+        row.querySelector('i').style.setProperty('--length', duration / fullScale);
+      }
+      document.querySelector('.trace-result').textContent =
+        'The checkout took ' + rows[0].dataset[phase] + ' ms. Shipping accounted for ' + rows[1].dataset[phase] + ' ms.';
+    };
   }
-}, {passive:true});
+  traceOptions.hidden = false;
+}

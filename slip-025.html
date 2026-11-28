@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Slip 025 | Faizan Parvez</title>
+<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://faizanxbuilds.github.io/slip-025.html" property="og:url"/>
+<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." property="og:description"/>
+<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." name="twitter:description"/>
+<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" name="twitter:image"/>
+<link href="assets/favicon-base.png" rel="icon" type="image/png"/>
+<link href="styles.css" rel="stylesheet"/>
+<meta content="Slip 025 | Faizan Parvez" property="og:title"/>
+<meta content="Slip 025 | Faizan Parvez" name="twitter:title"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Faizan Parvez, DevOps and Cloud Engineer"/>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header>
+<a class="brand" href="index.html">
+<b aria-hidden="true">fp</b> faizan<span>x</span>builds</a>
+<nav aria-label="Primary">
+<a href="index.html">Profile</a>
+<a href="projects.html">Projects</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<div class="tools">
+<time>
+</time>
+<button aria-label="Switch theme" id="themeToggle">◐</button>
+</div>
+</header>
+<main id="top" tabindex="-1" class="field-note">
+<a class="card-link" href="projects.html">← Projects</a>
+<div class="note-layout"><section><p class="eyebrow">Incident lab / Slip 025</p>
+<h1>Four slow<br><em>checkouts.</em></h1>
+<p class="note-lede">Every order returned HTTP 200. The slowest four still missed the 200 ms target.</p>
+<h2>Where p95 fell short</h2><p>I recorded 100 checkouts in each of three runs: baseline, incident, and recovery. During the incident I added a 620 ms delay to shipping on the island lane. Only every 25th request took that route.</p>
+<p>The 95th request by latency finished in 31.4 ms. All four slow orders sat above that percentile. Following checkout 025 into shipping showed where the time went.</p>
+<a class="card-link" href="https://checkout-incident-lab.vercel.app/">Investigate the recorded run ↗</a></section>
+<figure class="trace-sheet"><figcaption>Checkout receipt <span>Order / 025</span></figcaption>
+<h2>Island lane</h2><p>Recorded service timings</p>
+<div class="trace-options" role="group" aria-label="Compare recorded phases" hidden><button type="button" aria-pressed="true">Incident</button><button type="button" aria-pressed="false">Recovery</button></div>
+<div class="span-list"><div class="trace-axis" aria-hidden="true"><span>200 ms target</span></div><div class="span-row checkout-span" data-incident="639" data-recovery="30"><div>Checkout<strong>639 ms</strong></div><div class="span-track"><i style="--length:1.0000"></i></div></div>
+<div class="span-row" data-incident="624" data-recovery="14"><div>Shipping<strong>624 ms</strong></div><div class="span-track"><i style="--length:0.9765"></i></div></div>
+</div>
+<p class="trace-result" aria-live="polite">The checkout took 639 ms. Shipping accounted for 624 ms.</p>
+<p class="receipt-foot">HTTP 200 · Local experiment</p></figure></div>
+<section class="note-end"><h2>After recovery</h2><p>For recovery I switched the island shipping timer from 620 ms back to 12 ms and repeated the same 100-order workload. Order 025 spent 14 ms in shipping and finished in 30 ms. Across all 100 recovery orders, 0 exceeded 200 ms. The slowest finished in 31.6 ms. This was a controlled local delay. The run shows how a percentile can hide a rare slow lane. Production traffic would need its own measurements.</p>
+<a class="card-link" href="https://github.com/Faizan00parvez/checkout-incident-lab/blob/HEAD/public/run.json">View recorded spans ↗</a></section></main>
+<footer><a class="footer-next" href="projects.html">Back to the builds <span aria-hidden="true">↗</span></a>
+<span>© 2026 Faizan Parvez</span>
+<a href="#top">Back to top ↑</a>
+</footer>
+<script src="script.js">
+</script>
+</body>
+</html>

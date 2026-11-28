@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-theme="dark" lang="en">
+<html data-theme="light" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -9,20 +9,23 @@
 <meta content="website" property="og:type"/>
 <meta content="https://faizanxbuilds.github.io/projects.html" property="og:url"/>
 <meta content="Portfolio of Faizan Parvez, DevOps and Cloud Engineer. AWS, Terraform, Kubernetes, CI/CD, GitOps, observability." property="og:description"/>
-<meta content="https://faizanxbuilds.github.io/og-image.png" property="og:image"/>
+<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Portfolio of Faizan Parvez, DevOps and Cloud Engineer. AWS, Terraform, Kubernetes, CI/CD, GitOps, observability." name="twitter:description"/>
-<meta content="https://faizanxbuilds.github.io/og-image.png" name="twitter:image"/>
+<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" name="twitter:image"/>
 <link href="assets/favicon-base.png" rel="icon" type="image/png"/>
 <link href="styles.css" rel="stylesheet"/>
 <meta content="Projects | Faizan Parvez" property="og:title"/>
 <meta content="Projects | Faizan Parvez" name="twitter:title"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Faizan Parvez, DevOps and Cloud Engineer"/>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <header>
 <a class="brand" href="index.html">
-<b aria-hidden="true">⌁</b> faizan<span>x</span>builds</a>
+<b aria-hidden="true">fp</b> faizan<span>x</span>builds</a>
 <nav aria-label="Primary">
 <a href="index.html">Profile</a>
 <a href="projects.html">Projects</a>
@@ -36,33 +39,52 @@
 </header>
 <main id="top" tabindex="-1">
 <section class="pagehero">
-<p class="eyebrow">Engineering portfolio</p>
-<h1>Project <em>index.</em>
+
+<h1>Project index.
 </h1>
 <p>Rollback experiments, infrastructure builds and open-source workflows.</p>
 </section>
 
 <section class="section" id="projects">
-<div class="oss-strip card shell reveal">
-<div class="oss-head">
-<h2>Open Source</h2>
-<span class="merged-badge">23 Merged</span>
-</div>
-<p class="oss-desc">23 blueprints merged into <strong>kestra-io/blueprints</strong> during Hacktober 2026 (Track 02): Kubernetes watchers, resource janitors, and automation utilities. I runtime-verified each one with a demo video. Four made it into Kestra's official blueprint gallery.</p>
-<div class="card-links">
-<a class="card-link" href="kestra.html">All 23 blueprints →</a>
-<a class="card-link" href="https://kestra.io/blueprints/" rel="noopener" target="_blank">Blueprint gallery ↗</a>
-</div>
-</div>
 <div class="work-head">
 <h2>Selected builds</h2>
-<div class="pager">
-<button aria-label="Previous project">←</button>
-<button aria-label="Next project">→</button>
+<div class="pager"><select hidden id="project-jump" aria-label="Jump to a project"><option value="">Browse all 7 builds</option><option value="slip-025">Slip 025</option><option value="backread">BackRead</option><option value="holdpoint">HoldPoint</option><option value="pulsedeck">PulseDeck</option><option value="deploywatch">DeployWatch</option><option value="cloudforge">CloudForge</option><option value="cloud-resource-allocation-simulator">Cloud Resource Allocation Simulator</option></select>
+
+
 </div>
 </div>
+<details class="build-index">
+<summary>Compare the seven builds</summary>
+<table><caption>Engineering decisions and evidence</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Engineering decision</th><th scope="col">Evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Slip 025</th><td>Trace the individual checkout when p95 looks healthy.</td><td><a href="slip-025.html">Four misses in 100 orders ↗</a></td></tr>
+<tr><th scope="row">BackRead</th><td>Run the old reader against a new order in the same SQLite store. Replacing the integer price breaks rollback. Keeping both representations lets the old reader succeed.</td><td><a href="https://github.com/Faizan00parvez/backread#run-a-drill">Two rollback contracts ↗</a></td></tr>
+<tr><th scope="row">HoldPoint</th><td>Wait for 20 candidate responses before deciding. Three 503s sent the next five requests to stable. The healthy control earned promotion.</td><td><a href="https://github.com/Faizan00parvez/holdpoint/blob/HEAD/evidence/run.json">Rollout capture ↗</a></td></tr>
+<tr><th scope="row">PulseDeck</th><td>Store probe history in Git. Open an issue when a service goes down and close it on recovery.</td><td><a href="https://faizanxbuilds-status.vercel.app/api/status">Current probe results ↗</a></td></tr>
+<tr><th scope="row">DeployWatch</th><td>Pin the container revision in Helm. ArgoCD reconciles the release, and the public demo reports the revision it runs.</td><td><a href="https://github.com/faizanxbuilds/DeployWatch#architecture">Release pipeline ↗</a></td></tr>
+<tr><th scope="row">CloudForge</th><td>Define the network, application and monitoring in Terraform. Remote state lets another run inspect the same infrastructure.</td><td><a href="https://github.com/Faizan00parvez/cloudforge-aws-infra#terraform-modules">Infrastructure modules ↗</a></td></tr>
+<tr><th scope="row">Cloud Resource Allocation Simulator</th><td>Study how load-aware allocation changes utilisation across simulated cloud resources.</td><td><a href="https://ieeexplore.ieee.org/document/11389684">IEEE publication ↗</a></td></tr>
+</tbody></table></details>
 <div class="grid projects-grid">
-<article class="card shell project reveal">
+<article id="slip-025" class="card shell project">
+<a aria-label="Open Slip 025 live site" class="preview-tile" href="https://checkout-incident-lab.vercel.app/" rel="noopener" target="_blank">
+<img alt="Slip 025 homepage: find the slow checkout" decoding="sync" height="800" loading="eager" fetchpriority="high" src="assets/previews/slip025.jpg" width="1200"/>
+</a>
+<div class="project-head">
+<h3>Slip 025</h3>
+<span class="status">
+<span class="dot dot-live">
+</span>Live</span>
+</div>
+<p class="project-one">All 100 incident orders returned HTTP 200. Four took over 200 ms, while p95 stayed at 31.4 ms.</p>
+<div class="card-links">
+<a class="card-link" href="slip-025.html">Case study: where p95 missed four slow orders →</a>
+<a aria-label="Slip 025 Live ↗" class="card-link" href="https://checkout-incident-lab.vercel.app/" rel="noopener" target="_blank">Live ↗</a>
+<a aria-label="Slip 025 GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/checkout-incident-lab" rel="noopener" target="_blank">GitHub ↗</a>
+</div>
+</article>
+<article id="backread" class="card shell project">
 <a aria-label="Open BackRead live site" class="preview-tile" href="https://faizan00parvez.github.io/backread/" rel="noopener" target="_blank">
 <img alt="BackRead homepage: one order, two checkouts" decoding="async" height="800" loading="lazy" src="assets/previews/backread.jpg" width="1200"/>
 </a>
@@ -78,7 +100,7 @@
 <a aria-label="BackRead GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/backread" rel="noopener" target="_blank">GitHub ↗</a>
 </div>
 </article>
-<article class="card shell project reveal">
+<article id="holdpoint" class="card shell project">
 <a aria-label="Open HoldPoint live site" class="preview-tile" href="https://faizan00parvez.github.io/holdpoint/" rel="noopener" target="_blank">
 <img alt="HoldPoint homepage: should this release go live?" decoding="async" height="800" loading="lazy" src="assets/previews/holdpoint.jpg" width="1200"/>
 </a>
@@ -94,23 +116,8 @@
 <a aria-label="HoldPoint GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/holdpoint" rel="noopener" target="_blank">GitHub ↗</a>
 </div>
 </article>
-<article class="card shell project reveal">
-<a aria-label="Open Slip 025 live site" class="preview-tile" href="https://checkout-incident-lab.vercel.app/" rel="noopener" target="_blank">
-<img alt="Slip 025 homepage: find the slow checkout" decoding="async" height="800" loading="lazy" src="assets/previews/slip025.jpg" width="1200"/>
-</a>
-<div class="project-head">
-<h3>Slip 025</h3>
-<span class="status">
-<span class="dot dot-live">
-</span>Live</span>
-</div>
-<p class="project-one">A latency lab. 300 orders all returned 200, yet 4 slow ones hid from p95.</p>
-<div class="card-links">
-<a aria-label="Slip 025 Live ↗" class="card-link" href="https://checkout-incident-lab.vercel.app/" rel="noopener" target="_blank">Live ↗</a>
-<a aria-label="Slip 025 GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/checkout-incident-lab" rel="noopener" target="_blank">GitHub ↗</a>
-</div>
-</article>
-<article class="card shell project reveal">
+
+<article id="pulsedeck" class="card shell project">
 <a aria-label="Open PulseDeck live site" class="preview-tile" href="https://faizanxbuilds-status.vercel.app/" rel="noopener" target="_blank">
 <img alt="PulseDeck dashboard: all systems operational" decoding="async" height="800" loading="lazy" src="assets/previews/pulsedeck.jpg" width="1200"/>
 </a>
@@ -126,7 +133,7 @@
 <a aria-label="PulseDeck GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/pulsedeck" rel="noopener" target="_blank">GitHub ↗</a>
 </div>
 </article>
-<article class="card shell project reveal">
+<article id="deploywatch" class="card shell project">
 <a aria-label="Open DeployWatch live site" class="preview-tile" href="https://faizanxbuilds.github.io/DeployWatch/" rel="noopener" target="_blank">
 <img alt="ArgoCD showing the DeployWatch app healthy and synced" decoding="async" height="800" loading="lazy" src="assets/previews/deploywatch.jpg" width="1200"/>
 </a>
@@ -142,7 +149,7 @@
 <a aria-label="DeployWatch GitHub ↗" class="card-link" href="https://github.com/faizanxbuilds/DeployWatch" rel="noopener" target="_blank">GitHub ↗</a>
 </div>
 </article>
-<article class="card shell project reveal">
+<article id="cloudforge" class="card shell project">
 <a aria-label="Open CloudForge on GitHub" class="preview-tile" href="https://github.com/Faizan00parvez/cloudforge-aws-infra" rel="noopener" target="_blank">
 <img alt="CloudWatch dashboard for the CloudForge AWS infrastructure" decoding="async" height="800" loading="lazy" src="assets/previews/cloudforge.jpg" width="1200"/>
 </a>
@@ -157,7 +164,7 @@
 <a aria-label="CloudForge GitHub ↗" class="card-link" href="https://github.com/Faizan00parvez/cloudforge-aws-infra" rel="noopener" target="_blank">GitHub ↗</a>
 </div>
 </article>
-<article class="card shell project reveal">
+<article id="cloud-resource-allocation-simulator" class="card shell project">
 <a aria-label="Read the research paper on IEEE Xplore" class="preview-tile paper-tile" href="https://ieeexplore.ieee.org/document/11389684">
 <div class="paper">
 <p class="paper-kicker">IEEE Xplore · Accepted Feb 2026</p>
@@ -179,9 +186,20 @@
 <p class="project-one">Peer-reviewed research on load-aware allocation, 15–30% better load optimisation.</p>
 <div class="card-links"><a class="card-link" href="https://ieeexplore.ieee.org/document/11389684">Read paper on IEEE Xplore ↗</a></div></article>
 </div>
+<div class="oss-strip card shell">
+<div class="oss-head">
+<h2>Open Source</h2>
+<span class="merged-badge">23 Merged</span>
+</div>
+<p class="oss-desc">23 blueprints merged into <strong>kestra-io/blueprints</strong> during Hacktober 2026 (Track 02): Kubernetes watchers, resource janitors, and automation utilities. I runtime-verified each one with a demo video. Four made it into Kestra's official blueprint gallery.</p>
+<div class="card-links">
+<a class="card-link" href="kestra.html">All 23 blueprints →</a>
+<a class="card-link" href="https://kestra.io/blueprints/" rel="noopener" target="_blank">Blueprint gallery ↗</a>
+</div>
+</div>
 </section>
 </main>
-<footer>
+<footer><a class="footer-next" href="kestra.html">Explore the blueprints <span aria-hidden="true">↗</span></a>
 <span>© 2026 Faizan Parvez</span>
 <a href="#top">Back to top ↑</a>
 </footer>
