@@ -1,65 +1,144 @@
 <!DOCTYPE html>
-
-<html data-theme="light" lang="en">
+<html data-theme="dark" lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Slip 025 | Faizan Parvez</title>
-<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." name="description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://faizanxbuilds.github.io/slip-025.html" property="og:url"/>
-<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." property="og:description"/>
-<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." name="twitter:description"/>
-<meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" name="twitter:image"/>
-<link href="assets/favicon-base.png" rel="icon" type="image/png"/>
-<link href="styles.css" rel="stylesheet"/>
-<meta content="Slip 025 | Faizan Parvez" property="og:title"/>
-<meta content="Slip 025 | Faizan Parvez" name="twitter:title"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Faizan Parvez, DevOps and Cloud Engineer"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Slip 025 | Faizan Parvez</title>
+  <meta content="Slip 025 incident lab: four slow checkouts hid inside a healthy 31.4 ms p95. Compare incident and recovery spans." name="description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="https://faizanxbuilds.github.io/slip-025.html" property="og:url"/>
+  <meta content="Slip 025 | Faizan Parvez" property="og:title"/>
+  <meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." property="og:description"/>
+  <meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" property="og:image"/>
+  <meta content="1200" property="og:image:width"/>
+  <meta content="630" property="og:image:height"/>
+  <meta content="Faizan Parvez, DevOps and Cloud Engineer" property="og:image:alt"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <meta content="Slip 025 | Faizan Parvez" name="twitter:title"/>
+  <meta content="Four slow orders hid inside a healthy p95. Inspect the recorded checkout and its shipping span." name="twitter:description"/>
+  <meta content="https://faizanxbuilds.github.io/assets/portfolio-share-f2ce981e.jpg" name="twitter:image"/>
+  <link href="assets/favicon-base.png" rel="icon" type="image/png"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="styles.css" rel="stylesheet"/>
 </head>
 <body>
-<a class="skip" href="#top">Skip to content</a>
-<header>
-<a class="brand" href="index.html">
-<b aria-hidden="true">fp</b> faizan<span>x</span>builds</a>
-<nav aria-label="Primary">
-<a href="index.html">Profile</a>
-<a href="projects.html">Projects</a>
-<a href="index.html#contact">Contact</a>
-</nav>
-<div class="tools">
-<time>
-</time>
-<button aria-label="Switch theme" id="themeToggle">◐</button>
-</div>
-</header>
-<main id="top" tabindex="-1" class="field-note">
-<a class="card-link" href="projects.html">← Projects</a>
-<div class="note-layout"><section><p class="eyebrow">Incident lab / Slip 025</p>
-<h1>Four slow<br><em>checkouts.</em></h1>
-<p class="note-lede">Every order returned HTTP 200. The slowest four still missed the 200 ms target.</p>
-<h2>Where p95 fell short</h2><p>I recorded 100 checkouts in each of three runs: baseline, incident, and recovery. During the incident I added a 620 ms delay to shipping on the island lane. Only every 25th request took that route.</p>
-<p>The 95th request by latency finished in 31.4 ms. All four slow orders sat above that percentile. Following checkout 025 into shipping showed where the time went.</p>
-<a class="card-link" href="https://checkout-incident-lab.vercel.app/">Investigate the recorded run ↗</a></section>
-<figure class="trace-sheet"><figcaption>Checkout receipt <span>Order / 025</span></figcaption>
-<h2>Island lane</h2><p>Recorded service timings</p>
-<div class="trace-options" role="group" aria-label="Compare recorded phases" hidden><button type="button" aria-pressed="true">Incident</button><button type="button" aria-pressed="false">Recovery</button></div>
-<div class="span-list"><div class="trace-axis" aria-hidden="true"><span>200 ms target</span></div><div class="span-row checkout-span" data-incident="639" data-recovery="30"><div>Checkout<strong>639 ms</strong></div><div class="span-track"><i style="--length:1.0000"></i></div></div>
-<div class="span-row" data-incident="624" data-recovery="14"><div>Shipping<strong>624 ms</strong></div><div class="span-track"><i style="--length:0.9765"></i></div></div>
-</div>
-<p class="trace-result" aria-live="polite">The checkout took 639 ms. Shipping accounted for 624 ms.</p>
-<p class="receipt-foot">HTTP 200 · Local experiment</p></figure></div>
-<section class="note-end"><h2>After recovery</h2><p>For recovery I switched the island shipping timer from 620 ms back to 12 ms and repeated the same 100-order workload. Order 025 spent 14 ms in shipping and finished in 30 ms. Across all 100 recovery orders, 0 exceeded 200 ms. The slowest finished in 31.6 ms. This was a controlled local delay. The run shows how a percentile can hide a rare slow lane. Production traffic would need its own measurements.</p>
-<a class="card-link" href="https://github.com/Faizan00parvez/checkout-incident-lab/blob/HEAD/public/run.json">View recorded spans ↗</a></section></main>
-<footer><a class="footer-next" href="projects.html">Back to the builds <span aria-hidden="true">↗</span></a>
-<span>© 2026 Faizan Parvez</span>
-<a href="#top">Back to top ↑</a>
-</footer>
-<script src="script.js">
-</script>
+  <a class="skip" href="#top">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <b aria-hidden="true" class="brand-mark">fp</b>
+        <span>faizan<span>x</span>builds</span>
+      </a>
+      <nav aria-label="Primary" class="site-nav">
+        <a href="index.html">Profile</a>
+        <a href="projects.html">Projects</a>
+        <a href="kestra.html">Blueprints</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button aria-label="Switch to light theme" class="icon-btn" id="themeToggle" type="button">◐</button>
+        <a class="btn btn-primary btn-sm" download="Faizan-Parvez-Resume.pdf" href="assets/Resume.pdf">Resume ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="top" tabindex="-1">
+    <section class="page-hero">
+      <a class="crumb" href="projects.html">← Projects</a>
+      <h1>Slip 025</h1>
+      <p>Four slow checkouts inside a healthy p95. Every order returned HTTP 200, yet orders 025, 050, 075, and 100 missed the 200 ms latency target.</p>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <strong>100</strong>
+          <span>Recorded orders per run</span>
+        </div>
+        <div class="kpi-card">
+          <strong>31.4 ms</strong>
+          <span>Incident p95 latency</span>
+        </div>
+        <div class="kpi-card">
+          <strong>4 / 100</strong>
+          <span>Orders over 200 ms</span>
+        </div>
+        <div class="kpi-card">
+          <strong>HTTP 200</strong>
+          <span>Status on every request</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:28px">
+      <div class="lab-grid">
+        <figure class="trace-sheet buoy">
+          <div class="trace-sheet-head">
+            <span>Checkout receipt · Island lane</span>
+            <span>Order / 025</span>
+          </div>
+
+          <div aria-label="Compare recorded phases" class="trace-options" hidden="" role="group">
+            <button aria-pressed="true" data-phase="incident" type="button">Incident</button>
+            <button aria-pressed="false" data-phase="recovery" type="button">Recovery</button>
+          </div>
+
+          <div class="span-list">
+            <div aria-hidden="true" class="trace-axis"><span>200 ms target</span></div>
+            <div class="span-row checkout-span" data-incident="639" data-recovery="30">
+              <div><span>Checkout total</span><strong>639 ms</strong></div>
+              <div class="span-track"><i style="--length:1.0000"></i></div>
+            </div>
+            <div class="span-row" data-incident="624" data-recovery="14">
+              <div><span>Shipping span</span><strong>624 ms</strong></div>
+              <div class="span-track"><i style="--length:0.9765"></i></div>
+            </div>
+          </div>
+
+          <p aria-live="polite" class="trace-result">Order 025 took 639 ms. Shipping accounted for 624 ms. Four of 100 incident orders missed the 200 ms target while p95 stayed at 31.4 ms.</p>
+          <p class="receipt-foot">HTTP 200 · Incident run · 620 ms island shipping delay</p>
+        </figure>
+
+        <div class="lab-notes">
+          <article class="lab-note-card">
+            <h2>Where p95 fell short</h2>
+            <p>I recorded 100 checkouts in each of three local runs: baseline, incident, and recovery. During the incident I added a 620 ms delay to shipping on the island lane, which handled every 25th order.</p>
+            <p>The 95th percentile finished in 31.4 ms because 96 orders ran fast. All four slow checkouts sat above that percentile. Inspecting Order 025's distributed trace isolated the 624 ms shipping span immediately.</p>
+          </article>
+
+          <article class="lab-note-card">
+            <h2>After recovery</h2>
+            <p>Switching the island shipping timer from 620 ms back to 12 ms and replaying the same 100-order workload brought Order 025 down to 14 ms in shipping and 30 ms total.</p>
+            <p>Across all 100 recovery orders, 0 exceeded 200 ms, and the slowest finished in 31.6 ms. This controlled local experiment shows how aggregate percentiles can hide a slow route.</p>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn btn-primary btn-sm" href="https://checkout-incident-lab.vercel.app/" rel="noopener" target="_blank">Open live lab ↗</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Faizan00parvez/checkout-incident-lab/blob/HEAD/public/run.json" rel="noopener" target="_blank">View recorded run.json ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-next" href="projects.html">
+        Back to all 7 builds
+        <span aria-hidden="true">↗</span>
+      </a>
+      <div class="footer-meta">
+        <span>© 2026 Faizan Parvez</span>
+        <div class="footer-links">
+          <a href="index.html">Profile</a>
+          <a href="projects.html">Projects</a>
+          <a href="kestra.html">Kestra Atlas</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
