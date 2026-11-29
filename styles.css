@@ -1897,3 +1897,9 @@ img {
     transform: none !important;
   }
 }
+
+@media (min-width: 1000px) {
+  .projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .projects-grid > .project-card { grid-column: span 3; }
+  .projects-grid > :is(#backread, #holdpoint, #slip-025) { grid-column: span 2; }
+}

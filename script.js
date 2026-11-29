@@ -149,7 +149,6 @@ const projectFilters = document.querySelector('.filter-tabs');
 const projectCards = [...document.querySelectorAll('.projects-grid .project-card')];
 if (projectFilters && projectCards.length) {
   const buttons = [...projectFilters.querySelectorAll('button[data-filter]')];
-  const leadCard = document.querySelector('#slip-025');
   projectFilters.hidden = false;
 
   for (const btn of buttons) {
@@ -159,9 +158,6 @@ if (projectFilters && projectCards.length) {
       for (const card of projectCards) {
         const match = cat === 'all' || card.dataset.category === cat;
         card.hidden = !match;
-      }
-      if (leadCard) {
-        leadCard.classList.toggle('is-featured-wide', cat === 'all');
       }
     });
   }
