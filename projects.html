@@ -56,15 +56,43 @@
       <div class="filter-bar">
         <h2 class="sr-only" id="gallery-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Projects gallery</h2>
         <div aria-label="Filter projects by category" class="filter-tabs" hidden="" role="group">
-          <button aria-pressed="true" class="tab-btn" data-filter="all" type="button">All <small>7</small></button>
+          <button aria-pressed="true" class="tab-btn" data-filter="all" type="button">All <small>8</small></button>
           <button aria-pressed="false" class="tab-btn" data-filter="reliability" type="button">Reliability <small>4</small></button>
-          <button aria-pressed="false" class="tab-btn" data-filter="infra" type="button">GitOps &amp; Infra <small>2</small></button>
+          <button aria-pressed="false" class="tab-btn" data-filter="infra" type="button">GitOps &amp; Infra <small>3</small></button>
           <button aria-pressed="false" class="tab-btn" data-filter="research" type="button">Research <small>1</small></button>
         </div>
         <a class="text-link" href="#decisions">Jump to decisions matrix ↓</a>
       </div>
 
       <div class="projects-grid">
+        <article class="project-card buoy" data-category="infra" id="drophost">
+          <a aria-label="Open DropHost live site" class="shot-stage" href="https://drophost.pages.dev/" rel="noopener" target="_blank">
+            <div class="shot-frame">
+              <div class="shot-chrome">
+                <span aria-hidden="true" class="chrome-dots"><i></i><i></i><i></i></span>
+                <span class="chrome-url">drophost.pages.dev</span>
+              </div>
+              <img alt="DropHost homepage: drop a site, live in seconds" class="shot-img" decoding="sync" height="800" loading="eager" src="assets/previews/drophost.jpg" width="1200"/>
+            </div>
+            <span aria-hidden="true" class="shot-badge">↗</span>
+          </a>
+          <div class="project-body">
+            <div class="project-head">
+              <h3>DropHost</h3>
+              <span class="badge badge-live"><span aria-hidden="true" class="badge-dot"></span>Live</span>
+            </div>
+            <p class="project-desc">Zero-account static hosting on Cloudflare Workers, Pages and D1. Drop a folder or .zip and get a live URL in seconds, with every form wired to a built-in inbox, CSV export and passcode locks.</p>
+            <div class="project-tags">
+              <span class="chip">Cloudflare Workers</span>
+              <span class="chip">Form Inbox</span>
+            </div>
+            <div class="project-links">
+              <a class="text-link" href="https://drophost.pages.dev/" rel="noopener" target="_blank">Live ↗</a>
+              <a class="text-link" href="https://github.com/Faizan00parvez/drophost" rel="noopener" target="_blank">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
         <article class="project-card buoy" data-category="reliability" id="backread">
           <a aria-label="Open BackRead live site" class="shot-stage" href="https://faizan00parvez.github.io/backread/" rel="noopener" target="_blank">
             <div class="shot-frame">
@@ -319,6 +347,11 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <th scope="row">DropHost</th>
+              <td>Host static sites with no account: a browser token owns the site, and every form works without a backend.</td>
+              <td><a class="text-link" href="https://drophost.pages.dev/" rel="noopener" target="_blank">Live product ↗</a></td>
+            </tr>
             <tr>
               <th scope="row">Slip 025</th>
               <td>Trace individual checkout spans when p95 looks healthy at 31.4 ms.</td>
