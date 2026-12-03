@@ -1,38 +1,4 @@
-const root = document.documentElement;
-const themeButton = document.querySelector('#themeToggle');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  if (!themeButton) return;
-  const next = theme === 'dark' ? 'light' : 'dark';
-  themeButton.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-  themeButton.setAttribute('title', 'Switch to ' + next + ' theme');
-}
-
-try {
-  const saved = localStorage.getItem('fp-theme');
-  setTheme(saved === 'light' ? 'light' : 'dark');
-} catch {
-  setTheme('dark');
-}
-
-if (themeButton) {
-  themeButton.addEventListener('click', () => {
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    try { localStorage.setItem('fp-theme', next); } catch {}
-  });
-}
-
-// Highlight current page in primary navigation
-const currentPath = location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname;
-for (const link of document.querySelectorAll('.site-nav a')) {
-  if (link.pathname === currentPath && !link.hash) {
-    link.setAttribute('aria-current', 'page');
-  }
-}
 
 // One-click Copy Email buttons
 for (const btn of document.querySelectorAll('[data-copy-email]')) {
@@ -172,7 +138,7 @@ if (atlas) {
   const inspector = atlas.querySelector('#atlas-inspector');
   const desktopHint = atlas.querySelector('.desktop-hint');
   const initialHint = desktopHint ? desktopHint.textContent : '';
-  const wide = matchMedia('(min-width: 761px)');
+  const wide = matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)');
   let intentTimer = 0;
   let pinned = null;
   let currentGroup = '0';
@@ -202,6 +168,7 @@ if (atlas) {
   }
 
   function applyVisibility() {
+    atlas.classList.toggle('inline-atlas', !wide.matches);
     pin(null);
     let firstVisible = null;
     for (const node of nodes) {
@@ -310,43 +277,4 @@ if (traceOptions) {
     });
   }
   traceOptions.hidden = false;
-}
-
-// Buoyant scroll-velocity spring lag on showcase frames (.buoy)
-// Keeps headings completely steady while giving project/trace frames a subtle water-like float.
-const buoys = [...document.querySelectorAll('.buoy')];
-if (buoys.length && !reducedMotion.matches) {
-  let lastY = window.scrollY;
-  let velocity = 0;
-  let offset = 0;
-  let rafId = 0;
-
-  function stepBuoy() {
-    const spring = -0.14 * offset;
-    const damping = -0.22 * velocity;
-    velocity += spring + damping;
-    offset += velocity;
-    if (Math.abs(offset) < 0.04 && Math.abs(velocity) < 0.04) {
-      offset = 0;
-      velocity = 0;
-      for (const el of buoys) el.style.setProperty('--buoy-y', '0px');
-      rafId = 0;
-      return;
-    }
-    for (let i = 0; i < buoys.length; i++) {
-      const factor = 0.75 + (i % 3) * 0.22;
-      buoys[i].style.setProperty('--buoy-y', (offset * factor).toFixed(2) + 'px');
-    }
-    rafId = requestAnimationFrame(stepBuoy);
-  }
-
-  window.addEventListener('scroll', () => {
-    if (reducedMotion.matches) return;
-    const nowY = window.scrollY;
-    const delta = Math.max(-28, Math.min(28, nowY - lastY));
-    lastY = nowY;
-    velocity -= delta * 0.16;
-    offset = Math.max(-10, Math.min(10, offset));
-    if (!rafId) rafId = requestAnimationFrame(stepBuoy);
-  }, { passive: true });
 }
